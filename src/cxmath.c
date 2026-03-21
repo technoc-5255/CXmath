@@ -102,10 +102,7 @@ Complex complex_sub(Complex c1, Complex c2){
 }
 
 Complex complex_mult(Complex c1, Complex c2){
-    return (Complex){
-        (c1.real*c2.real) - (c1.imag*c2.imag),
-        (c1.imag*c2.real) + (c1.real*c2.imag)
-    };
+    return (Complex){(c1.real*c2.real) - (c1.imag*c2.imag),(c1.imag*c2.real) + (c1.real*c2.imag)};
 }
 
 Complex complex_div(Complex c1, Complex c2){
