@@ -5,15 +5,53 @@
 extern "C" {
 #endif
 
-#define CX_GENERIC(a, typeA, fA, typeB, fB) _Generic((a), typeA: fA, typeB: fB)
 
-long double sqrt_newton(long double x) {
-    long double y = x;
-    for(int i = 0; i < 50; i++) {
-        y = 0.5 * (y + x / y);
-    }
-    return y;
-}
+#define PI 3.141592653589793
+
+#define complex_mod c_mod
+#define complex_arg c_arg
+#define complex_conj c_conj
+#define complex_square c_square
+#define complex_add c_add
+#define complex_sub c_sub
+#define complex_mult c_mult
+#define complex_div c_div
+
+#define long_complex_mod lc_mod
+#define long_complex_arg lc_arg
+#define long_complex_conj lc_conj
+#define long_complex_square lc_square
+#define long_complex_add lc_add
+#define long_complex_sub lc_sub
+#define long_complex_mult lc_mult
+#define long_complex_div lc_div
+
+#define vector2_norm v2_norm
+#define vector2_dot v2_dot
+#define vector2_add v2_add
+#define vector2_sub v2_sub
+#define vector2_scale v2_scale
+
+#define long_vector2_norm lv2_norm
+#define long_vector2_dot lv2_dot
+#define long_vector2_add lv2_add
+#define long_vector2_sub lv2_sub
+#define long_vector2_scale lv2_scale
+
+#define vector3_norm v3_norm
+#define vector3_dot v3_dot
+#define vector3_add v3_add
+#define vector3_sub v3_sub
+#define vector3_prod v3_prod
+#define vector3_scale v3_scale
+
+#define long_vector3_norm lv3_norm
+#define long_vector3_dot lv3_dot
+#define long_vector3_add lv3_add
+#define long_vector3_sub lv3_sub
+#define long_vector3_prod lv3_prod
+#define long_vector3_scale lv3_scale
+
 
 typedef struct{double real;double imag;} Complex;
 typedef struct{long double real;long double imag;} longComplex;
@@ -22,85 +60,53 @@ typedef struct{double x;double y;double z;} Vector3;
 typedef struct{long double x;long double y;} longVector2;
 typedef struct{long double x;long double y;long double z;} longVector3;
 
-#define c_mod(a) _Generic(a, \
-    Complex: (double){sqrt_newton(a.real * a.real + a.imag * a.imag)}, \
-    longComplex: (long double){sqrt_newton(a.real * a.real + a.imag * a.imag)} \
-)
-#define c_arg(a) _Generic(a, \
-    Complex: (double){atan2(a.imag, a.real)}, \
-    longComplex: (long double){atan2(a.imag, a.real)} \
-)
-#define c_conj(a) _Generic(a, \
-    Complex: (Complex){a.real, -a.imag}, \
-    longComplex: (longComplex){a.real, -a.imag} \
-)
-#define c_square(a) _Generic(a, \
-    Complex: (Complex){(a.real * a.real) - (a.imag * a.imag), 2 * a.real * a.imag}, \
-    longComplex: (longComplex){(a.real * a.real) - (a.imag * a.imag), 2 * a.real * a.imag} \
-)
-#define c_add(a, b) _Generic(a, \
-    Complex: (Complex){a.real + b.real, a.imag + b.imag}, \
-    longComplex: (longComplex){a.real + b.real, a.imag + b.imag} \
-)
-#define c_sub(a, b) _Generic(a, \
-    Complex: (Complex){a.real - b.real, a.imag - b.imag}, \
-    longComplex: (longComplex){a.real - b.real, a.imag - b.imag} \
-)
-#define c_mult(a, b) _Generic(a, \
-    Complex: (Complex){a.real*b.real - a.imag*b.imag,a.imag*b.real + a.real*b.imag}, \
-    longComplex: (longComplex){a.real*b.real - a.imag*b.imag,a.imag*b.real + a.real*b.imag} \
-)
-#define c_div(a, b) _Generic(a, \
-    Complex: (Complex){(a.real * b.real + a.imag * b.imag)/(b.real * b.real + b.imag * b.imag),(a.imag * b.real - a.real * b.imag)/(b.real * b.real + b.imag * b.imag)}, \
-    longComplex: (longComplex){(a.real * b.real + a.imag * b.imag)/(b.real * b.real + b.imag * b.imag),(a.imag * b.real - a.real * b.imag)/(b.real * b.real + b.imag * b.imag)} \
-)
 
-#define v2_norm(a) _Generic(a,\
-    Vector2:    (double){sqrt_newton((a.x * a.x) + (a.y * a.y))}, \
-    longVector2:(long double){sqrt_newton((a.x * a.x) + (a.y * a.y))} \
-)
-#define v2_dot(a, b) _Generic(a, \
-    Vector2:    (double){(a.x * b.x) + (a.y * b.y)}, \
-    longVector2:(long double){(a.x * b.x) + (a.y * b.y)} \
-)
-#define v2_add(a, b) _Generic(a, \
-    Vector2:    (Vector2){ a.x + b.x, a.y + b.y }, \
-    longVector2:(longVector2){ a.x + b.x, a.y + b.y } \
-)
-#define v2_sub(a,b) _Generic(a, \
-    Vector2:    (Vector2){ a.x - b.x, a.y - b.y }, \
-    longVector2:(longVector2){ a.x - b.x, a.y - b.y } \
-)
-#define v2_scale(a, k) _Generic(a, \
-    Vector2:    (Vector2){ a.x * k, a.y * k }, \
-    longVector2:(longVector2){ a.x * k, a.y * k } \
-)
+long double sqrt_newton(long double x);
 
+double c_mod(Complex c1);
+double c_arg(Complex c1);
+Complex c_conj(Complex c1);
+Complex c_square(Complex c1);
+Complex c_add(Complex c1, Complex c2);
+Complex c_sub(Complex c1, Complex c2);
+Complex c_mult(Complex c1, Complex c2);
+Complex c_div(Complex c1, Complex c2);
 
-#define v3_norm(a) _Generic(a, \
-    Vector3:    (double){sqrt_newton((a.x * a.x) + (a.y * a.y) + (a.z * a.z))}, \
-    longVector3:(long double){sqrt_newton((a.x * a.x) + (a.y * a.y) + (a.z * a.z))} \
-)
-#define v3_dot(a, b) _Generic(a, \
-    Vector3:    (double){(a.x * b.x) + (a.y * b.y) + (a.z * b.z)}, \
-    longVector3:(long double){(a.x * b.x) + (a.y * b.y) + (a.z * b.z)} \
-)
-#define v3_add(a, b) _Generic(a, \
-    Vector3:    (Vector3){a.x + b.x, a.y + b.y, a.z + b.z}, \
-    longVector3:(longVector3){a.x + b.x, a.y + b.y, a.z + b.z} \
-)
-#define v3_sub(a, b) _Generic(a, \
-    Vector3:    (Vector3){a.x - b.x, a.y - b.y, a.z - b.z}, \
-    longVector3:(longVector3){a.x - b.x, a.y - b.y, a.z - b.z} \
-)
-#define v3_prod(a, b) _Generic(a, \
-    Vector3:    (Vector3){a.y * b.z - a.z * b.y, a.z * b.x - a.x * b.z, a.x * b.y - a.y * b.x}, \
-    longVector3:(longVector3){a.y * b.z - a.z * b.y, a.z * b.x - a.x * b.z, a.x * b.y - a.y * b.x} \
-)
-#define v3_scale(a, k) _Generic(a, \
-    Vector3:    (Vector3){a.x * k, a.y * k, a.z * k}, \
-    longVector3:(longVector3){a.x * k, a.y * k, a.z * k} \
-)
+long double lc_mod(longComplex c1);
+long double lc_arg(longComplex c1);
+longComplex lc_conj(longComplex c1);
+longComplex lc_square(longComplex c1);
+longComplex lc_add(longComplex c1, longComplex c2);
+longComplex lc_sub(longComplex c1, longComplex c2);
+longComplex lc_mult(longComplex c1, longComplex c2);
+longComplex lc_div(longComplex c1, longComplex c2);
+
+double v2_norm(Vector2 u);
+double v2_dot(Vector2 u, Vector2 v);
+Vector2 v2_add(Vector2 u, Vector2 v);
+Vector2 v2_sub(Vector2 u, Vector2 v);
+Vector2 v2_scale(Vector2 u, double k);
+
+long double lv2_norm(longVector2 u);
+long double lv2_dot(longVector2 u, longVector2 v);
+longVector2 lv2_add(longVector2 u, longVector2 v);
+longVector2 lv2_sub(longVector2 u, longVector2 v);
+longVector2 lv2_scale(longVector2 u, long double k);
+
+double v3_norm(Vector3 u);
+double v3_dot(Vector3 u, Vector3 v);
+Vector3 v3_add(Vector3 u, Vector3 v);
+Vector3 v3_sub(Vector3 u, Vector3 v);
+Vector3 v3_prod(Vector3 u, Vector3 v);
+Vector3 v3_scale(Vector3 u, double k);
+
+long double lv3_norm(longVector3 u);
+long double lv3_dot(longVector3 u, longVector3 v);
+longVector3 lv3_add(longVector3 u, longVector3 v);
+longVector3 lv3_sub(longVector3 u, longVector3 v);
+longVector3 lv3_prod(longVector3 u, longVector3 v);
+longVector3 lv3_scale(longVector3 u, long double k);
+
 
 
 #ifdef __cplusplus
