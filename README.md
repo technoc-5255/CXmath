@@ -76,7 +76,7 @@ typedef struct {
 
 ### Methods
 - `c_mod(Complex c)` — returns the modulus of the complex number
-- `c_arg(Complex c)` — returns the signed argument (between $`[-\pi, \pi]`$ ) of the complex number
+- `c_arg(Complex c)` — returns the signed argument (between $[-\pi, \pi]$ ) of the complex number
 - `c_conj(Complex c)` — returns the conjugate of the complex number
 - `c_square(Complex c)` — returns the square of the complex number
 - `c_add(Complex a, Complex b)` — adds two complex numbers
