@@ -1,6 +1,14 @@
 <img width="1280" height="400" alt="Image" src="https://github.com/user-attachments/assets/5c07bafb-9af7-4beb-977d-636f10ef8fad" />
 
 
+<p align="center">
+  <br/>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green" alt="License: MIT"></a>
+  <a href="#"><img src="https://img.shields.io/badge/C99-00599C?logo=c&logoColor=white" alt="C99"></a>
+  <a href="#"><img src="https://img.shields.io/badge/arduino-compatible-008184.svg?logo=arduino" alt="Arduino"></a>
+  <a href="#"><img src="https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=fff" alt="Python"></a>
+</p>
+
 **Complex Extended Math**  is a C library that allow you to simplify calculations with vectors and complex numbers
 
 The development of CXmath is driven by user feedback. Please report any issue or bug.
@@ -44,9 +52,6 @@ CXmath is a C compiled library, so installation is simple.
 [Compile your project normally with a C99 or C11 compatible compiler.]:.
 [You just need to add ```-lcxmath``` when compiling]:.
 
-> [!WARNING]
-> Zero division not supported yet for vectors AND complex, avoid dividing by 0
-
 # Documentation
 
 ### Table of content
@@ -70,14 +75,14 @@ typedef struct {
 ```
 
 ### Methods
-- `double c_mod(Complex c)` — returns the modulus of the complex number
-- `double c_arg(Complex c)` — returns the signed argument (between $ [-\pi, \pi] $) of the complex number (*Not fully implemented yet*)
-- `Complex c_conj(Complex c)` — returns the conjugate of the complex number
-- `Complex c_square(Complex c)` — returns the square of the complex number
-- `Complex c_add(Complex a, Complex b)` — adds two complex numbers
-- `Complex c_sub(Complex a, Complex b)` — subtracts two complex numbers
-- `Complex c_mult(Complex a, Complex b)` — multiplies two complex numbers
-- `Complex c_div(Complex a, Complex b)` — divides two complex numbers
+- `c_mod(Complex c)` — returns the modulus of the complex number
+- `c_arg(Complex c)` — returns the signed argument (between $`[-\pi, \pi]`$ ) of the complex number
+- `c_conj(Complex c)` — returns the conjugate of the complex number
+- `c_square(Complex c)` — returns the square of the complex number
+- `c_add(Complex a, Complex b)` — adds two complex numbers
+- `c_sub(Complex a, Complex b)` — subtracts two complex numbers
+- `c_mult(Complex a, Complex b)` — multiplies two complex numbers
+- `c_div(Complex a, Complex b)` — divides two complex numbers
 
 ---
 
@@ -93,14 +98,14 @@ typedef struct {
 ```
 
 ### Methods
-- `long double c_mod(longComplex c)` — returns the modulus of the long complex number
-- `long double c_arg(longComplex c)` — returns the signed argument (between $ [-\pi, \pi] $) of the long complex number (*Not fully implemented yet*)
-- `longComplex c_conj(longComplex c)` — returns the conjugate of the long complex number
-- `longComplex c_square(longComplex c)` — returns the square of the long complex number
-- `longComplex c_add(longComplex a, longComplex b)` — adds two long complex numbers
-- `longComplex c_sub(longComplex a, longComplex b)` — subtracts two long complex numbers
-- `longComplex c_mult(longComplex a, longComplex b)` — multiplies two long complex numbers
-- `longComplex c_div(longComplex a, longComplex b)` — divides two long complex numbers
+- `c_mod(longComplex c)` — returns the modulus of the long complex number
+- `c_arg(longComplex c)` — returns the signed argument (between $ [-\pi, \pi] $) of the long complex number (*Not fully implemented yet*)
+- `c_conj(longComplex c)` — returns the conjugate of the long complex number
+- `c_square(longComplex c)` — returns the square of the long complex number
+- `c_add(longComplex a, longComplex b)` — adds two long complex numbers
+- `c_sub(longComplex a, longComplex b)` — subtracts two long complex numbers
+- `c_mult(longComplex a, longComplex b)` — multiplies two long complex numbers
+- `c_div(longComplex a, longComplex b)` — divides two long complex numbers
 ---
 
 ## Vector2
@@ -115,11 +120,11 @@ typedef struct {
 ```
 
 ### Methods
-- `double v_norm(Vector2 u)` — returns the norm of a 2D Vector
-- `double v_dot(Vector2 u, Vector2 v)` — returns the dot product of two 2D Vectors
-- `Vector2 v_add(Vector2 u, Vector2 v)` — adds two 2D Vectors
-- `Vector2 v_sub(Vector2 u, Vector2 v)` — subtracts two 2D Vectors
-- `Vector2 v_scale(Vector2 u, double k)` — scales a 2D Vector by a real factor
+- `v_norm(Vector2 u)` — returns the norm of a 2D Vector
+- `v_dot(Vector2 u, Vector2 v)` — returns the dot product of two 2D Vectors
+- `v_add(Vector2 u, Vector2 v)` — adds two 2D Vectors
+- `v_sub(Vector2 u, Vector2 v)` — subtracts two 2D Vectors
+- `v_scale(Vector2 u, double k)` — scales a 2D Vector by a real factor
 ---
 
 ## Vector3
@@ -135,12 +140,12 @@ typedef struct {
 ```
 
 ### Methods
-- `double v_norm(Vector3 u)` — returns the norm of a 3D Vector
-- `double v_dot(Vector3 u, Vector3 v)` — returns the dot product of two 3D Vectors
-- `Vector3 v_add(Vector3 u, Vector3 v)` — adds two 3D Vectors
-- `Vector3 v_sub(Vector3 u, Vector3 v)` — subtracts two 3D Vectors
-- `Vector3 v_prod(Vector3 u,Vector3 v)` — returns the vectorial product of two 3D Vectors
-- `Vector3 v_scale(Vector3 u, double k)` — scales a 3D Vector by a real factor
+- `v_norm(Vector3 u)` — returns the norm of a 3D Vector
+- `v_dot(Vector3 u, Vector3 v)` — returns the dot product of two 3D Vectors
+- `v_add(Vector3 u, Vector3 v)` — adds two 3D Vectors
+- `v_sub(Vector3 u, Vector3 v)` — subtracts two 3D Vectors
+- `v_prod(Vector3 u,Vector3 v)` — returns the vectorial product of two 3D Vectors
+- `v_scale(Vector3 u, double k)` — scales a 3D Vector by a real factor
 ---
 
 ## longVector2
@@ -155,11 +160,11 @@ typedef struct {
 ```
 
 ### Methods
-- `long double v_norm(longVector2 u)` — returns the norm of a long 2D Vector
-- `long double v_dot(longVector2 u, longVector2 v)` — returns the dot product of two long 2D Vectors
-- `longVector2 v_add(longVector2 u, longVector2 v)` — adds two long 2D Vectors
-- `longVector2 v_sub(longVector2 u, longVector2 v)` — subtracts two long 2D Vectors
-- `longVector2 v_scale(longVector2 u, long double k)` — scales a long 2D Vector by a real factor
+- `v_norm(longVector2 u)` — returns the norm of a long 2D Vector
+- `v_dot(longVector2 u, longVector2 v)` — returns the dot product of two long 2D Vectors
+- `v_add(longVector2 u, longVector2 v)` — adds two long 2D Vectors
+- `v_sub(longVector2 u, longVector2 v)` — subtracts two long 2D Vectors
+- `v_scale(longVector2 u, long double k)` — scales a long 2D Vector by a real factor
 ---
 
 ## longVector3
@@ -175,10 +180,10 @@ typedef struct {
 ```
 
 ### Methods
-- `long double v_norm(longVector3 u)` — returns the norm of a long 3D Vector
-- `long double v_dot(longVector3 u, longVector3 v)` — returns the dot product of two long 3D Vectors
-- `longVector3 v_add(longVector3 u, longVector3 v)` — adds two long 3D Vectors
-- `longVector3 v_sub(longVector3 u, longVector3 v)` — subtracts two long 3D Vectors
-- `longVector3 v_prod(longVector3 u,longVector3 v)` — returns the vectorial product of two long 3D Vectors
-- `longVector3 v_scale(longVector3 u, long double k)` — scales a long 3D Vector by a real factor
+- `v_norm(longVector3 u)` — returns the norm of a long 3D Vector
+- `v_dot(longVector3 u, longVector3 v)` — returns the dot product of two long 3D Vectors
+- `v_add(longVector3 u, longVector3 v)` — adds two long 3D Vectors
+- `v_sub(longVector3 u, longVector3 v)` — subtracts two long 3D Vectors
+- `v_prod(longVector3 u,longVector3 v)` — returns the vectorial product of two long 3D Vectors
+- `v_scale(longVector3 u, long double k)` — scales a long 3D Vector by a real factor
 ---
