@@ -11,3 +11,6 @@ python/
 
 release/
 *.zip
+
+tests/
+*.log
