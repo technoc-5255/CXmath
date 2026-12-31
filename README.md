@@ -28,30 +28,23 @@ CXmath is open source under the [MIT License](LICENSE) and free to use.
 
 # How to Install
 
-CXmath is a C compiled library, so installation is simple.
-***Coming soon***
+CXmath is a C compiled library. To integrate it into your project, follow these steps:
 
-[1. Clone the repository]:.
+1. **Clone the repository**:
+```git
+git clone https://github.com/Technocraft5255/CXmath.git
+```
 
-[```git]:.
-[git clone https://github.com/Technocraft5255/CXmath.git]:.
-[```]:.
+2. **Include the library in your project**:
+Copy the `cxmath.h` file into your project directory, or keep it somewhere accessible.
+Then include it in your C source files:
+```c
+#include "cxmath.h"
+```
 
-[2. Include the library in your project]:.
-
-[Copy the cxmath.h file into your project directory, or keep it somewhere accessible.]:.
-
-[Then include it in your C source files:]:.
-
-[```c]:.
-[#include "cxmath.h"]:.
-[```]:.
-
-[3. Compile your project]:.
-
-[Compile your project normally with a C99 or C11 compatible compiler.]:.
-[You just need to add ```-lcxmath``` when compiling]:.
-
+3. **Compile your project**:
+Compile your project normally using a C99 or C11 compatible compiler. You just need to link against the library:
+`gcc -o your_app your_sources.c -lcxmath` (or equivalent linker flag).
 # Documentation
 
 ### Table of content
@@ -99,7 +92,7 @@ typedef struct {
 
 ### Methods
 - `c_mod(longComplex c)` — returns the modulus of the long complex number
-- `c_arg(longComplex c)` — returns the signed argument (between $ [-\pi, \pi] $) of the long complex number (*Not fully implemented yet*)
+- `c_arg(longComplex c)` — returns the signed argument (between $[-\pi, \pi]$) of the long complex number
 - `c_conj(longComplex c)` — returns the conjugate of the long complex number
 - `c_square(longComplex c)` — returns the square of the long complex number
 - `c_add(longComplex a, longComplex b)` — adds two long complex numbers
