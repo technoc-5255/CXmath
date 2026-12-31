@@ -44,7 +44,7 @@ Then include it in your C source files:
 
 3. **Compile your project**:
 Compile your project normally using a C99 or C11 compatible compiler. You just need to link against the library:
-`gcc -o your_app your_sources.c -lcxmath` (or equivalent linker flag).
+`gcc -o your_app your_sources.c cxmath.c` (or equivalent with cmake).
 # Documentation
 
 ### Table of content
